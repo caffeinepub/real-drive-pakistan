@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    --background: 0.08 0.02 240;
+    --foreground: 0.98 0 0;
+    --card: 0.12 0.015 240;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.12 0.015 240;
+    --popover-foreground: 0.98 0 0;
+    --primary: 0.75 0.2 155;
+    --primary-foreground: 0.08 0 0;
+    --secondary: 0.15 0.01 240;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.15 0.01 240;
+    --muted-foreground: 0.6 0.02 240;
+    --accent: 0.75 0.2 155;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.25 0.03 240;
+    --input: 0.2 0.02 240;
+    --ring: 0.75 0.2 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background: #07131f;
+    color: #fff;
+  }
+}
+
+/* Game specific styles */
+.game-title {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #39ff88;
+  text-shadow: 0 0 20px #39ff88, 0 0 40px #22d36b, 0 0 60px #22d36b;
+}
+
+.neon-border {
+  border: 1px solid #39ff88;
+  box-shadow: 0 0 10px #39ff8840, inset 0 0 10px #39ff8810;
+}
+
+.neon-border:hover {
+  box-shadow: 0 0 20px #39ff8860, inset 0 0 15px #39ff8820;
+}
+
+.gold-text {
+  color: #d7b76a;
+}
+
+.glass-card {
+  background: rgba(7, 26, 26, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(57, 255, 136, 0.3);
+  box-shadow: 0 0 15px rgba(57, 255, 136, 0.1);
+}
+
+.speed-line::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #39ff88, transparent);
+  margin: 8px auto;
+  width: 60%;
+  box-shadow: 0 0 8px #39ff88;
+}
+
+.mode-card {
+  background: rgba(7, 16, 21, 0.9);
+  border: 1px solid rgba(57, 255, 136, 0.3);
+  box-shadow: 0 0 15px rgba(57, 255, 136, 0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mode-card:hover {
+  border-color: #39ff88;
+  box-shadow: 0 0 25px rgba(57, 255, 136, 0.3), inset 0 0 20px
+    rgba(57, 255, 136, 0.05);
+  transform: translateY(-2px);
+}
+
+.mode-card.active {
+  border-color: #39ff88;
+  box-shadow: 0 0 30px rgba(57, 255, 136, 0.4), inset 0 0 20px
+    rgba(57, 255, 136, 0.1);
+}
+
+.hud-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-overlay .interactive {
+  pointer-events: all;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07131f;
+}
+::-webkit-scrollbar-thumb {
+  background: #39ff8860;
+  border-radius: 3px;
+}
